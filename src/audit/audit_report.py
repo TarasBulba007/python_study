@@ -13,7 +13,7 @@ class AuditReport:
             if record["level"] in ("warning", "critical")
         ]
 
-    def client_risk_profile(self, client_id):
+    def     client_risk_profile(self, client_id):
         records = self.audit_log.filter(client_id=client_id)
         blocked = [record for record in records if record["level"] == "critical"]
         suspicious = [record for record in records if record["level"] == "warning"]

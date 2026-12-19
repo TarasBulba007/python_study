@@ -4,11 +4,33 @@ from core.bank import Bank
 from accounts.bank_account import BankAccount
 from core.client import Client
 from core.currency import Currency
-from core.exceptions import InvalidOperationError
+from core.exceptions import InvalidOperationError, AccountFrozenError
 from core.status import Status
 
 
 class BankTest(unittest.TestCase):
+
+    def test_open_account(self):
+        active = BankAccount(None, "ivan-id", 1000, Status.ACTIVE, Currency.RUB)
+        frozen = BankAccount(None, "mary-id", 500, Status.HOLD, Currency.USD)
+
+        print(active)
+        print(frozen)
+
+        try:
+            frozen.withdraw(100)
+        except AccountFrozenError as e:
+            print(e)
+
+        try:
+            frozen.deposit(100)
+        except AccountFrozenError as e:
+            print(e)
+
+        active.deposit(250)
+        active.withdraw(100)
+        print(active.get_account_info())
+        print(active)
 
     def test_open_account_and_search(self):
         client = Client(None, "Ivan", "Petrov", Status.ACTIVE, [], "ivan@mail", 25, "secret")

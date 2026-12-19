@@ -7,6 +7,7 @@ from core.currency import Currency
 from accounts.premium_account import PremiumAccount
 from accounts.saving_account import SavingsAccount
 from core.status import Status
+from reports.report_builder import ReportBuilder
 from transactions.transaction import Transaction, TransactionStatus, TransactionType
 from transactions.transaction_processor import TransactionProcessor
 from transactions.transaction_queue import TransactionQueue
@@ -122,6 +123,12 @@ def main():
     print("STATS", {"completed": len(completed), "failed": len(failed)})
     print("TOTAL", bank.get_total_balance())
 
+    builder = ReportBuilder(bank, processor, report)
+    print(builder.to_text(builder.bank_report()))
+    builder.export_to_json(builder.client_report(clients[0].id), "client.json")
+    builder.export_to_json(builder.risk_report(), "risk.json")
+    builder.export_to_csv(builder.bank_report()["ranking"], "ranking.csv")
+    print(builder.save_charts(clients[0].id))
 
 if __name__ == "__main__":
     main()
