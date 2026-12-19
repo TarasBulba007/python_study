@@ -1,7 +1,7 @@
 import uuid
 from abc import ABC, abstractmethod
 
-from exceptions import InvalidOperationError
+from core.exceptions import InvalidOperationError
 
 
 class AbstractAccount(ABC):

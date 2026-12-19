@@ -1,10 +1,10 @@
 from datetime import datetime
 
-from audit_log import AuditLevel
-from exceptions import InvalidOperationError
-from premium_account import PremiumAccount
-from risk_analyzer import RiskLevel, RiskAnalyzer
-from transaction import TransactionStatus, TransactionType
+from audit.audit_log import AuditLevel
+from core.exceptions import InvalidOperationError
+from accounts.premium_account import PremiumAccount
+from audit.risk_analyzer import RiskLevel, RiskAnalyzer
+from transactions.transaction import TransactionStatus, TransactionType
 
 
 class TransactionProcessor:

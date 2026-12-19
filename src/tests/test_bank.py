@@ -1,11 +1,11 @@
 import unittest
 
-from bank import Bank
-from bank_account import BankAccount
-from client import Client
-from currency import Currency
-from exceptions import InvalidOperationError
-from status import Status
+from core.bank import Bank
+from accounts.bank_account import BankAccount
+from core.client import Client
+from core.currency import Currency
+from core.exceptions import InvalidOperationError
+from core.status import Status
 
 
 class BankTest(unittest.TestCase):

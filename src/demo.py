@@ -1,15 +1,15 @@
-from audit_log import AuditLog
-from audit_report import AuditReport
-from bank import Bank
-from bank_account import BankAccount
-from client import Client
-from currency import Currency
-from premium_account import PremiumAccount
-from saving_account import SavingsAccount
-from status import Status
-from transaction import Transaction, TransactionStatus, TransactionType
-from transaction_processor import TransactionProcessor
-from transaction_queue import TransactionQueue
+from audit.audit_log import AuditLog
+from audit.audit_report import AuditReport
+from core.bank import Bank
+from accounts.bank_account import BankAccount
+from core.client import Client
+from core.currency import Currency
+from accounts.premium_account import PremiumAccount
+from accounts.saving_account import SavingsAccount
+from core.status import Status
+from transactions.transaction import Transaction, TransactionStatus, TransactionType
+from transactions.transaction_processor import TransactionProcessor
+from transactions.transaction_queue import TransactionQueue
 
 
 def build_bank():

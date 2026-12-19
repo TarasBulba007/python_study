@@ -1,6 +1,6 @@
 import uuid
 
-from exceptions import InvalidOperationError
+from core.exceptions import InvalidOperationError
 
 
 def check_age(age):

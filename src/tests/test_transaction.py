@@ -1,13 +1,13 @@
 import unittest
 
-from bank import Bank
-from bank_account import BankAccount
-from client import Client
-from currency import Currency
-from status import Status
-from transaction import Transaction, TransactionType, TransactionStatus
-from transaction_processor import TransactionProcessor
-from transaction_queue import TransactionQueue
+from core.bank import Bank
+from accounts.bank_account import BankAccount
+from core.client import Client
+from core.currency import Currency
+from core.status import Status
+from transactions.transaction import Transaction, TransactionType, TransactionStatus
+from transactions.transaction_processor import TransactionProcessor
+from transactions.transaction_queue import TransactionQueue
 
 
 class TestTransaction(unittest.TestCase):

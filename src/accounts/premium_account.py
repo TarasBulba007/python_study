@@ -1,5 +1,5 @@
-from bank_account import BankAccount, validate
-from exceptions import InvalidOperationError
+from accounts.bank_account import BankAccount, validate
+from core.exceptions import InvalidOperationError
 
 
 class PremiumAccount(BankAccount):

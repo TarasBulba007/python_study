@@ -1,4 +1,4 @@
-from risk_analyzer import RiskAnalyzer, RiskLevel
+from audit.risk_analyzer import RiskLevel
 
 
 class AuditReport:

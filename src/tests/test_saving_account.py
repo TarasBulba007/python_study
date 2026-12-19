@@ -1,9 +1,9 @@
 import unittest
 
-from saving_account import SavingsAccount
-from currency import Currency
-from exceptions import InsufficientFundsError
-from status import Status
+from accounts.saving_account import SavingsAccount
+from core.currency import Currency
+from core.exceptions import InsufficientFundsError
+from core.status import Status
 
 
 class SavingAccountTest(unittest.TestCase):

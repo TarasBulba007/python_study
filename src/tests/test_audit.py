@@ -1,15 +1,15 @@
 import unittest
 
-from audit_log import AuditLog
-from audit_report import AuditReport
-from bank import Bank
-from bank_account import BankAccount
-from client import Client
-from currency import Currency
-from risk_analyzer import RiskLevel
-from status import Status
-from transaction import Transaction, TransactionType, TransactionStatus
-from transaction_processor import TransactionProcessor
+from audit.audit_log import AuditLog
+from audit.audit_report import AuditReport
+from core.bank import Bank
+from accounts.bank_account import BankAccount
+from core.client import Client
+from core.currency import Currency
+from audit.risk_analyzer import RiskLevel
+from core.status import Status
+from transactions.transaction import Transaction, TransactionType, TransactionStatus
+from transactions.transaction_processor import TransactionProcessor
 
 
 class AuditTest(unittest.TestCase):
@@ -24,7 +24,7 @@ class AuditTest(unittest.TestCase):
         self.receiver_account = BankAccount(None, self.receiver.id, 1000, Status.ACTIVE, Currency.RUB)
         self.bank.open_account(self.sender.id, self.sender_account)
         self.bank.open_account(self.receiver.id, self.receiver_account)
-        self.audit_log = AuditLog("audit_test.log")
+        self.audit_log = AuditLog("../audit_test.log")
         self.processor = TransactionProcessor(
             self.bank,
             {"RUB": 1, "USD": 90, "EUR": 100},

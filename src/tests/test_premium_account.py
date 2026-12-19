@@ -1,9 +1,9 @@
 import unittest
 
-from currency import Currency
-from exceptions import InsufficientFundsError, InvalidOperationError
-from premium_account import PremiumAccount
-from status import Status
+from core.currency import Currency
+from core.exceptions import InvalidOperationError
+from accounts.premium_account import PremiumAccount
+from core.status import Status
 
 
 class PremiumAccountTest(unittest.TestCase):

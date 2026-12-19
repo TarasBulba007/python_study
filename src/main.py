@@ -1,8 +1,8 @@
 # This is a sample Python script.
-from exceptions import AccountFrozenError
-from status import Status
-from currency import Currency
-from bank_account import BankAccount
+from core.exceptions import AccountFrozenError
+from core.status import Status
+from core.currency import Currency
+from accounts.bank_account import BankAccount
 
 
 def main():

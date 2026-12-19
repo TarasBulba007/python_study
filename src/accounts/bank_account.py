@@ -1,11 +1,9 @@
-from operator import truediv
-
-from abstract_account import AbstractAccount
-from exceptions import AccountClosedError, InsufficientFundsError
-from exceptions import AccountFrozenError
-from status import Status
-from  currency import Currency
-from exceptions import InvalidOperationError
+from accounts.abstract_account import AbstractAccount
+from core.exceptions import AccountClosedError, InsufficientFundsError
+from core.exceptions import AccountFrozenError
+from core.status import Status
+from core.currency import Currency
+from core.exceptions import InvalidOperationError
 
 
 def validate(self):

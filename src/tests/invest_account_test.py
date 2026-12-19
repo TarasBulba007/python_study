@@ -1,9 +1,9 @@
 import unittest
 
-from currency import Currency
-from exceptions import InvalidOperationError, InsufficientFundsError
-from investment_account import InvestmentAccount
-from status import Status
+from core.currency import Currency
+from core.exceptions import InvalidOperationError, InsufficientFundsError
+from accounts.investment_account import InvestmentAccount
+from core.status import Status
 
 
 class InvestAccountTest(unittest.TestCase):
