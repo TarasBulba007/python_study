@@ -1,28 +1,51 @@
 from datetime import datetime
 
+from audit_log import AuditLevel
 from exceptions import InvalidOperationError
 from premium_account import PremiumAccount
+from risk_analyzer import RiskLevel, RiskAnalyzer
 from transaction import TransactionStatus, TransactionType
 
 
 class TransactionProcessor:
-    def __init__(self, bank, rates, external_commission=10, max_retries=3):
+    def __init__(self, bank, rates, external_commission=10, max_retries=3,
+                 audit_log=None, risk_analyzer=None):
         self.bank = bank
         self.rates = rates
         self.external_commission = external_commission
         self.max_retries = max_retries
         self.errors = []
-
-    def process_queue(self, queue):
-        processed = []
-        while True:
-            transaction = queue.pop_ready()
-            if transaction is None:
-                break
-            processed.append(self.process(transaction))
-        return processed
+        self.audit_log = audit_log
+        self.risk_analyzer = risk_analyzer or RiskAnalyzer()
+        self.history = []
 
     def process(self, transaction):
+        risk = self.risk_analyzer.analyze(
+            transaction,
+            self._known_account_ids(),
+            self.history,
+        )
+        if risk["level"] != RiskLevel.LOW:
+            client = self._find_client_by_account(transaction.sender)
+            if client is not None:
+                client.suspicious = True
+            self._audit(
+                AuditLevel.WARNING,
+                f"suspicious operation: {', '.join(risk['reasons'])}",
+                transaction,
+            )
+        if risk["level"] == RiskLevel.HIGH:
+            transaction.status = TransactionStatus.FAILED
+            transaction.failure_reason = "blocked by risk analyzer"
+            transaction.updated_at = datetime.now()
+            self.errors.append({
+                "transaction_id": transaction.transaction_id,
+                "reason": transaction.failure_reason,
+            })
+            self._audit(AuditLevel.CRITICAL, "operation blocked", transaction)
+            self.history.append(transaction)
+            return transaction
+
         last_error = None
         for _ in range(self.max_retries):
             try:
@@ -30,6 +53,8 @@ class TransactionProcessor:
                 transaction.status = TransactionStatus.COMPLETED
                 transaction.failure_reason = None
                 transaction.updated_at = datetime.now()
+                self.history.append(transaction)
+                self._audit(AuditLevel.INFO, "operation completed", transaction)
                 return transaction
             except Exception as e:
                 last_error = e
@@ -40,7 +65,18 @@ class TransactionProcessor:
             "transaction_id": transaction.transaction_id,
             "reason": transaction.failure_reason,
         })
+        self.history.append(transaction)
+        self._audit(AuditLevel.ERROR, transaction.failure_reason, transaction)
         return transaction
+
+    def process_queue(self, queue):
+        processed = []
+        while True:
+            transaction = queue.pop_ready()
+            if transaction is None:
+                break
+            processed.append(self.process(transaction))
+        return processed
 
     def _execute(self, transaction):
         sender = self._find_account(transaction.sender)
@@ -81,3 +117,25 @@ class TransactionProcessor:
                     return account
         raise InvalidOperationError("account not found")
 
+
+
+    def _known_account_ids(self):
+        account_ids = set()
+        for client in self.bank.clients.values():
+            for account in client.accounts:
+                account_ids.add(account.account_id)
+        return account_ids
+
+    def _find_client_by_account(self, account_id):
+        for client in self.bank.clients.values():
+            for account in client.accounts:
+                if account.account_id == account_id:
+                    return client
+        return None
+
+    def _audit(self, level, message, transaction):
+        if self.audit_log is None:
+            return
+        client = self._find_client_by_account(transaction.sender)
+        client_id = None if client is None else client.id
+        self.audit_log.add(level, message, client_id, transaction.transaction_id)
