@@ -11,24 +11,24 @@ from exceptions import InvalidOperationError
 def validate(self):
     if self.status == Status.HOLD:
         raise AccountFrozenError(
-            f"account of {self.user} is frozen"
+            f"account of client {self.client_id} is frozen"
         )
     if self.status == Status.CLOSED:
         raise AccountClosedError(
-            f"account of {self.user} is closed"
+            f"account of client {self.client_id} is closed"
         )
 
 
 class BankAccount(AbstractAccount):
 
-    def __init__(self, account_id, user, balance, status, currency):
-        super().__init__(account_id, user, balance, status)
+    def __init__(self, account_id, client_id, balance, status, currency):
+        super().__init__(account_id, client_id, balance, status)
         if not isinstance(currency, Currency):
             raise InvalidOperationError("currency must by RUB, USD, EUR, KZT or CNY")
         self.currency = currency
 
     def get_account_info(self):
-        return (self.user, self._balance)
+        return (self.client_id, self._balance)
 
 
     def deposit(self, amount):
@@ -57,6 +57,6 @@ class BankAccount(AbstractAccount):
     def __str__(self):
         tail = self.account_id[-4:]
         return (
-            f"Bank account | {self.user} | ****{tail} | "
+            f"Bank account | {self.client_id} | ****{tail} | "
             f"{self.status.name} | {self._balance} {self.currency.value}"
         )

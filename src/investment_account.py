@@ -4,8 +4,8 @@ from exceptions import InvalidOperationError, InsufficientFundsError
 
 class InvestmentAccount(BankAccount):
 
-    def __init__(self, account_id, user, balance, status, currency):
-        super().__init__(account_id, user, balance, status, currency)
+    def __init__(self, account_id, client_id, balance, status, currency):
+        super().__init__(account_id, client_id, balance, status, currency)
         self.portfolio = {"stocks": 0, "bonds": 0, "etf": 0}
 
 
@@ -32,7 +32,7 @@ class InvestmentAccount(BankAccount):
     def __str__(self):
         tail = self.account_id[-4:]
         return (
-            f"Investment account: {self.user} | ****{tail} | "
+            f"Investment account: {self.client_id} | ****{tail} | "
             f"{self.status.name} | {self._balance} {self.currency.value} | "
             f"stocks: {self.portfolio['stocks']} | bonds: {self.portfolio['bonds']} | etf: {self.portfolio['etf']}"
         )

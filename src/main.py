@@ -6,8 +6,8 @@ from bank_account import BankAccount
 
 
 def main():
-    active = BankAccount(None, "Ivan", 1000, Status.ACTIVE, Currency.RUB)
-    frozen = BankAccount(None, "Mary", 500, Status.HOLD, Currency.USD)
+    active = BankAccount(None, "ivan-id", 1000, Status.ACTIVE, Currency.RUB)
+    frozen = BankAccount(None, "mary-id", 500, Status.HOLD, Currency.USD)
 
     print(active)
     print(frozen)

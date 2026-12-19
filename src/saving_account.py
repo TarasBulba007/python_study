@@ -4,8 +4,8 @@ from exceptions import InvalidOperationError, InsufficientFundsError
 
 class SavingsAccount(BankAccount):
 
-    def __init__(self,  account_id, user, balance, status, currency, min_balance, month_rate):
-        super().__init__(account_id, user, balance, status, currency)
+    def __init__(self, account_id, client_id, balance, status, currency, min_balance, month_rate):
+        super().__init__(account_id, client_id, balance, status, currency)
         if min_balance < 0:
             raise InvalidOperationError("min_balance cannot be negative")
         if month_rate < 0:
@@ -36,7 +36,7 @@ class SavingsAccount(BankAccount):
     def __str__(self):
         tail = self.account_id[-4:]
         return (
-            f"SavingsAccount | {self.user} | ****{tail} | "
+            f"SavingsAccount | {self.client_id} | ****{tail} | "
             f"{self.status.name} | {self._balance} {self.currency.value} | "
             f" min {self.min_balance} | rate {self.month_rate}"
         )

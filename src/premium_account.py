@@ -4,8 +4,8 @@ from exceptions import InvalidOperationError
 
 class PremiumAccount(BankAccount):
 
-    def __init__(self, account_id, user, balance, status, currency, increased_limit, overdraft_limit, fixed_commission):
-        super().__init__(account_id, user, balance, status, currency)
+    def __init__(self, account_id, client_id, balance, status, currency, increased_limit, overdraft_limit, fixed_commission):
+        super().__init__(account_id, client_id, balance, status, currency)
         if increased_limit < 0:
             raise InvalidOperationError("Increased limit cannot be negative")
         if overdraft_limit < 0:
@@ -35,7 +35,7 @@ class PremiumAccount(BankAccount):
     def __str__(self):
         tail = self.account_id[-4:]
         return (
-            f"Premium Account | {self.user} | ****{tail} | "
+            f"Premium Account | {self.client_id} | ****{tail} | "
             f"{self.status.name} | {self._balance} {self.currency.value} | "
             f"limit {self.increased_limit} | overdraft {self.overdraft_limit} | fee {self.fixed_commission}"
         )
